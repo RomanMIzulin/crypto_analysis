@@ -39,7 +39,7 @@ class BinanceTradeMessage(BaseModel):
         gt=0
     )
 
-    price: Decimal = Field(
+    price: float = Field(
         alias="p",
         description="Price per unit (as string in API, converted to Decimal)"
     )
@@ -96,13 +96,6 @@ class BinanceTradeMessage(BaseModel):
         }
     }
 
-    @field_validator("price", "quantity", mode="before")
-    @classmethod
-    def convert_string_to_decimal(cls, v: str | Decimal) -> Decimal:
-        """Convert string price/quantity to Decimal for precision."""
-        if isinstance(v, str):
-            return Decimal(v)
-        return v
 
     @property
     def is_sell_order(self) -> bool:
